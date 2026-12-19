@@ -1,0 +1,526 @@
+/* =====================================================================
+   Life Dashboard — style.css
+   Single file, no external dependencies, no frameworks.
+   ===================================================================== */
+
+/* ── 1. CSS Custom Properties (theme tokens) ── */
+:root {
+  /* Light mode defaults */
+  --bg:            #f0f2f5;
+  --bg-gradient:   linear-gradient(135deg, #d0d8ff 0%, #edf0f5 45%, #e8d8ff 100%);
+  --bg-card:       #ffffff;
+  --bg-input:      #f8f9fb;
+  --border:        #dde1e7;
+  --text-primary:  #1a1d23;
+  --text-secondary:#5a6072;
+  --accent:        #4f6ef7;
+  --accent-hover:  #3a58e0;
+  --accent-ghost:  #e8ecff;
+  --danger:        #e05252;
+  --danger-hover:  #c43d3d;
+  --success:       #3dba7e;
+  --shadow:        0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius:        12px;
+  --radius-sm:     8px;
+  --transition:    0.2s ease;
+}
+
+body.dark {
+  --bg:            #12141a;
+  --bg-gradient:   linear-gradient(135deg, #0a0d2e 0%, #12141a 45%, #1e0a38 100%);
+  --bg-card:       #1e2029;
+  --bg-input:      #272a35;
+  --border:        #353846;
+  --text-primary:  #e8eaf0;
+  --text-secondary:#9095a8;
+  --accent:        #6b85ff;
+  --accent-hover:  #8099ff;
+  --accent-ghost:  #252a45;
+  --danger:        #ff6b6b;
+  --danger-hover:  #ff4f4f;
+  --success:       #4ecb8d;
+  --shadow:        0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ── 2. Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+  line-height: 1.5;
+}
+
+ul { list-style: none; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.875rem;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+/* ── 3. Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.greeting {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.name-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.name-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  width: 180px;
+  transition: border-color var(--transition);
+}
+
+.name-input:focus {
+  border-color: var(--accent);
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.clock-block {
+  text-align: right;
+}
+
+.clock {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+/* ── 4. Theme Toggle Button ── */
+.theme-toggle {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--accent-ghost);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── 5. Main Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.2fr;
+  gap: 1.25rem;
+  padding: 1.5rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ── 6. Card ── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+/* ── 7. Buttons ── */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  transition: background var(--transition), transform 0.1s;
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover { background: var(--accent-hover); }
+
+.btn--secondary {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn--secondary:hover { background: var(--border); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn--ghost:hover {
+  background: var(--accent-ghost);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--danger {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid transparent;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.btn--danger:hover {
+  background: rgba(224, 82, 82, 0.1);
+  border-color: var(--danger);
+}
+
+.btn--icon {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.btn--icon:hover {
+  background: var(--accent-ghost);
+  color: var(--accent);
+}
+
+/* ── 8. Input Row ── */
+.input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  transition: border-color var(--transition);
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+}
+
+.text-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ── 9. Error Message ── */
+.error-msg {
+  font-size: 0.8rem;
+  color: var(--danger);
+  margin-bottom: 0.6rem;
+  min-height: 1.1em;
+}
+
+.hidden { display: none; }
+
+/* ── 10. Focus Timer ── */
+.timer-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0.75rem 0 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── 11. To-Do List ── */
+.task-list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.task-item:hover { border-color: var(--accent); }
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.task-edit-input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text-primary);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* ── 12. Quick Links ── */
+.links-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.6rem;
+}
+
+.link-card {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  transition: border-color var(--transition), background var(--transition);
+  overflow: hidden;
+}
+
+.link-card:hover { border-color: var(--accent); background: var(--accent-ghost); }
+
+.link-anchor {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.link-anchor:hover { text-decoration: underline; }
+
+/* ── 13. Timer Duration Row ── */
+.timer-duration-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.duration-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.duration-input {
+  width: 60px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 0.3rem 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+}
+
+.duration-input:focus {
+  border-color: var(--accent);
+}
+
+/* ── Sort Row ── */
+.sort-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-right: 0.2rem;
+}
+
+.sort-btn {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+}
+
+.sort-btn.active-sort {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ── 14. Scrollbar Styling ── */
+.task-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* ── 14. Responsive ── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .timer-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header__right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .clock-block { text-align: left; }
+
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .timer-card { grid-column: unset; }
+
+  .timer-display { font-size: 2.8rem; }
+
+  .name-input { width: 140px; }
+}

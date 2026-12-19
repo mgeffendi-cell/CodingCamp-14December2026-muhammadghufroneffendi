@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light">
+
+  <!-- ───────────────────────── HEADER ───────────────────────── -->
+  <header class="header">
+    <div class="header__left">
+      <p class="greeting" id="greeting">Good morning!</p>
+      <div class="name-row">
+        <span class="name-label">Your name:</span>
+        <input
+          type="text"
+          id="nameInput"
+          class="name-input"
+          placeholder="Enter your name"
+          maxlength="40"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+
+    <div class="header__right">
+      <div class="clock-block">
+        <p class="clock" id="clock">00:00:00</p>
+        <p class="date"  id="date">Monday, 1 January 2025</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">
+        Light
+      </button>
+    </div>
+  </header>
+
+  <!-- ───────────────────────── MAIN GRID ───────────────────────── -->
+  <main class="grid">
+
+    <!-- FOCUS TIMER -->
+    <section class="card timer-card">
+      <h2 class="card__title">Focus Timer</h2>
+      <p class="timer-display" id="timerDisplay">25:00</p>
+      <div class="timer-buttons">
+        <button class="btn btn--primary" id="timerStart">Start</button>
+        <button class="btn btn--secondary" id="timerStop">Stop</button>
+        <button class="btn btn--ghost" id="timerReset">Reset</button>
+      </div>
+      <div class="timer-duration-row">
+        <label class="duration-label" for="timerDuration">Duration (min):</label>
+        <input
+          type="number"
+          id="timerDuration"
+          class="duration-input"
+          value="25"
+          min="1"
+          max="120"
+        />
+        <button class="btn btn--ghost" id="timerSetDuration">Set</button>
+      </div>
+    </section>
+
+    <!-- TO-DO LIST -->
+    <section class="card todo-card">
+      <h2 class="card__title">To-Do List</h2>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="text-input"
+          placeholder="Add a new task…"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button class="btn btn--primary" id="taskAdd">Add</button>
+      </div>
+      <p class="error-msg hidden" id="taskError"></p>
+
+      <div class="sort-row">
+        <span class="sort-label">Sort:</span>
+        <button class="btn btn--ghost sort-btn active-sort" id="sortDefault" data-sort="default">Default</button>
+        <button class="btn btn--ghost sort-btn" id="sortAZ" data-sort="az">A → Z</button>
+        <button class="btn btn--ghost sort-btn" id="sortZA" data-sort="za">Z → A</button>
+        <button class="btn btn--ghost sort-btn" id="sortDone" data-sort="done">Done last</button>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+
+    <!-- QUICK LINKS -->
+    <section class="card links-card">
+      <h2 class="card__title">Quick Links</h2>
+
+      <div class="input-row">
+        <input
+          type="text"
+          id="linkLabel"
+          class="text-input"
+          placeholder="Label (optional)"
+          maxlength="40"
+          autocomplete="off"
+        />
+        <input
+          type="url"
+          id="linkUrl"
+          class="text-input"
+          placeholder="https://example.com"
+          autocomplete="off"
+        />
+        <button class="btn btn--primary" id="linkAdd">Add</button>
+      </div>
+      <p class="error-msg hidden" id="linkError"></p>
+
+      <div class="links-grid" id="linksGrid"></div>
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
